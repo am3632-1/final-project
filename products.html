@@ -1,0 +1,691 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>TALA Caviar | Products & Services</title>
+
+  <style>
+
+    /* General Styling */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #d7b56d;
+      --ink: #101010;
+      --panel: #1b1b1b;
+      --cream: #f5f0e6;
+      --muted: #c8c2b8;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--ink);
+      color: var(--cream);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--gold);
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .wrap {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Header and Navigation */
+
+    header {
+      border-bottom: 1px solid #55472e;
+      background: #101010;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 22px 0;
+    }
+
+    .logo {
+      text-decoration: none;
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: 36px;
+      letter-spacing: 7px;
+      line-height: 1;
+      text-align: center;
+    }
+
+    .logo span {
+      display: block;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 5px;
+      margin-top: 8px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 0;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    nav a:hover,
+    nav a[aria-current="page"] {
+      color: var(--gold);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 5px;
+    }
+
+    /* Hide and Show Menu */
+
+    .menu-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .menu-label {
+      display: none;
+      cursor: pointer;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 8px 15px;
+    }
+
+    #menu-toggle:focus-visible + .menu-label {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* Dropdown Menu */
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #1b1b1b;
+      border: 1px solid #55472e;
+      min-width: 190px;
+      z-index: 10;
+      padding: 8px 14px;
+    }
+
+    .dropdown-content a {
+      display: block;
+    }
+
+    .dropdown:hover .dropdown-content,
+    .dropdown:focus-within .dropdown-content {
+      display: block;
+    }
+
+    /* Headings and Text */
+
+    h1, h2, h3 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      line-height: 1.2;
+      margin: 0 0 16px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 60px);
+      color: var(--gold);
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 38px);
+      color: var(--gold);
+    }
+
+    h3 {
+      font-size: 25px;
+      color: var(--gold);
+    }
+
+    p {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* Page Title */
+
+    .page-title {
+      padding: 55px 0;
+      background: #18150f;
+      border-bottom: 1px solid #55472e;
+      text-align: center;
+    }
+
+    .page-title p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Information Boxes */
+
+    .section {
+      padding: 55px 0;
+    }
+
+    .intro {
+      max-width: 750px;
+      margin-bottom: 30px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid #55472e;
+      padding: 28px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      border-color: var(--gold);
+      background: #222222;
+    }
+
+    .card .number {
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Serving Guide */
+
+    .band {
+      background: #211c13;
+      border-top: 1px solid #55472e;
+      border-bottom: 1px solid #55472e;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .split img {
+      max-height: 410px;
+      object-fit: cover;
+      object-position: center;
+      border: 1px solid #55472e;
+    }
+
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Button */
+
+    .button {
+      display: inline-block;
+      background: var(--gold);
+      color: #101010;
+      padding: 14px 28px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: 1px solid var(--gold);
+      margin-top: 25px;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    /* Footer */
+
+    footer {
+      background: #080808;
+      border-top: 1px solid #55472e;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    footer h3 {
+      font-size: 23px;
+      letter-spacing: 4px;
+    }
+
+    footer p {
+      font-size: 13px;
+      margin: 6px 0;
+      overflow-wrap: anywhere;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive Design */
+
+    @media screen and (max-width: 760px) {
+
+      .navbar {
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .logo {
+        font-size: 28px;
+      }
+
+      .menu-label {
+        display: block;
+      }
+
+      .navigation {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      #menu-toggle:checked ~ .navigation {
+        display: flex;
+      }
+
+      .navigation a {
+        display: block;
+        border-bottom: 1px solid #55472e;
+      }
+
+      .dropdown-content {
+        position: static;
+        display: block;
+        margin-left: 12px;
+        border: none;
+        background: transparent;
+        padding: 0 10px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .split {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .section {
+        padding: 35px 0;
+      }
+
+      .page-title {
+        padding: 38px 0;
+      }
+
+      .card {
+        padding: 23px;
+      }
+
+      footer {
+        padding: 25px 15px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- Header and Navigation -->
+
+  <header class="header">
+
+    <div class="wrap navbar">
+
+      <a class="logo" href="index.html">
+        TALA
+        <span>CAVIAR</span>
+      </a>
+
+      <input class="menu-toggle"
+             id="menu-toggle" type="checkbox">
+
+      <label class="menu-label" for="menu-toggle">
+        ☰ Menu
+      </label>
+
+      <nav class="navigation" aria-label="Main navigation">
+
+        <a href="index.html">Home</a>
+
+        <div class="dropdown">
+
+          <a href="products.html" aria-current="page">
+            Products &amp; Services ▾
+          </a>
+
+          <div class="dropdown-content">
+
+            <a href="#varieties">
+              Caviar Varieties
+            </a>
+
+            <a href="#services">
+              Wholesale &amp; Events
+            </a>
+
+          </div>
+
+        </div>
+
+        <a href="contact.html">Contact</a>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+  <main>
+
+    <!-- Page Heading -->
+
+    <section class="page-title">
+
+      <div class="wrap">
+
+        <p class="eyebrow">Discover the Collection</p>
+
+        <h1>Products &amp; Services</h1>
+
+        <p>
+          Explore our proposed caviar collection and
+          discover the experience of TALA.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- Product Information Boxes -->
+
+    <section class="section" id="varieties">
+
+      <div class="wrap">
+
+        <h2>Sturgeon Caviar Varieties</h2>
+
+        <p class="intro">
+          Discover three established varieties of sturgeon
+          caviar, each offering a distinctive flavor,
+          texture and dining experience.
+          Availability and prices have not been established.
+        </p>
+
+        <div class="cards">
+
+          <article class="card">
+
+            <span class="number">01 / OSETRA</span>
+
+            <h3>Osetra Caviar</h3>
+
+            <p>
+              Known for its nutty flavor and pearls that
+              can range from dark brown to golden shades.
+            </p>
+
+          </article>
+
+          <article class="card">
+
+            <span class="number">02 / KALUGA</span>
+
+            <h3>Kaluga Hybrid Caviar</h3>
+
+            <p>
+              Typically valued for its large pearls
+              and rich, buttery texture.
+            </p>
+
+          </article>
+
+          <article class="card">
+
+            <span class="number">03 / SIBERIAN</span>
+
+            <h3>Siberian Sturgeon Caviar</h3>
+
+            <p>
+              Often has smaller dark pearls and
+              a pronounced, briny flavor.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Serving Guide -->
+
+    <section class="section band" id="serving">
+
+      <div class="wrap split">
+
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/2/2c/Caviar_spoon_black.jpg"
+          alt="Close-up of sturgeon caviar on a tasting spoon">
+
+        <div>
+
+          <p class="eyebrow">Serving Guide</p>
+
+          <h2>Enjoy Caviar Chilled</h2>
+
+          <p>
+            Serve with a mother-of-pearl spoon, blinis
+            or lightly toasted bread. Keep refrigerated
+            and follow the producer's storage instructions.
+            Caviar contains fish.
+          </p>
+
+          <p class="note">
+
+            Learn more about caviar varieties from
+
+            <a href="https://petrossian.com/collections/all-caviar"
+               target="_blank" rel="noopener">
+              Petrossian
+            </a>
+
+            and
+
+            <a href="https://paramountcaviar.com/"
+               target="_blank" rel="noopener">
+              Paramount Caviar
+            </a>.
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Business Services -->
+
+    <section class="section" id="services">
+
+      <div class="wrap">
+
+        <h2>Planned Business Services</h2>
+
+        <div class="cards">
+
+          <article class="card">
+
+            <h3>Retail</h3>
+
+            <p>
+              Individual caviar tins for home dining,
+              gifting and special occasions.
+            </p>
+
+          </article>
+
+          <article class="card">
+
+            <h3>Wholesale</h3>
+
+            <p>
+              Volume inquiries for restaurants,
+              hotels and private clubs.
+            </p>
+
+          </article>
+
+          <article class="card">
+
+            <h3>Private Events</h3>
+
+            <p>
+              Product selection guidance for caterers,
+              private dinners and special occasions.
+            </p>
+
+          </article>
+
+        </div>
+
+        <a class="button" href="contact.html">
+          Contact TALA
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+
+  <footer>
+
+    <h3>TALA CAVIAR</h3>
+
+    <p>100 TALA Plaza, Suite 200</p>
+
+    <p>New York, NY 10001</p>
+
+    <p>
+
+      <a href="tel:+12019815263">
+        (201) 981-5263
+      </a>
+
+      | info@talacaviar.com
+
+    </p>
+
+    <p>© 2026 TALA Caviar. All rights reserved.</p>
+
+    <p class="note">
+      
+    </p>
+
+    <p class="note">
+
+      Photography:
+
+      <a href="https://commons.wikimedia.org/wiki/File:Caviar_spoon_black.jpg"
+         target="_blank" rel="noopener">
+        THOR / Saibo
+      </a>
+
+      |
+
+      <a href="https://creativecommons.org/licenses/by/2.0/"
+         target="_blank" rel="noopener">
+        CC BY 2.0
+      </a>.
+
+      Image cropped for display.
+
+    </p>
+
+  </footer>
+
+</body>
+
+</html>
