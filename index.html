@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>TALA Caviar | Home</title>
+
+  <style>
+
+    /* General Page Styling */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #101010;
+      color: #f5f0e6;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+    }
+
+    a {
+      color: #d7b56d;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 2px solid #d7b56d;
+      outline-offset: 4px;
+    }
+
+    /* Header and Navigation Module */
+
+    header {
+      background-color: #101010;
+      border-bottom: 1px solid #55472e;
+    }
+
+    .navbar {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      padding: 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: #d7b56d;
+      font-family: Georgia, serif;
+      font-size: 36px;
+      letter-spacing: 7px;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .logo span {
+      display: block;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 5px;
+      margin-top: 8px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    nav a {
+      color: white;
+      font-size: 14px;
+      padding: 8px 0;
+      transition: 0.3s;
+    }
+
+    nav a:hover,
+    nav a[aria-current="page"] {
+      color: #d7b56d;
+    }
+
+    /* Hide and Show Mobile Navigation */
+
+    #nav-toggle,
+    .slideshow input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .menu {
+      display: none;
+      color: #d7b56d;
+      border: 1px solid #d7b56d;
+      padding: 8px 15px;
+      cursor: pointer;
+    }
+
+    /* Slideshow Module */
+
+    .slideshow {
+      position: relative;
+      background-color: black;
+    }
+
+    .slide {
+      position: relative;
+      height: 550px;
+      display: none;
+      overflow: hidden;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    /* Welcome Text */
+
+    .slide-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 900px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .slide-text h1,
+    .slide-text h2 {
+      font-size: 60px;
+      color: #d7b56d;
+      font-family: Georgia, serif;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .slide-text p {
+      color: white;
+      font-size: 20px;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+    }
+
+    /* Show Selected Slide */
+
+    #slide1:checked ~ .slides .first {
+      display: block;
+    }
+
+    #slide2:checked ~ .slides .second {
+      display: block;
+    }
+
+    /* Slideshow Controls */
+
+    .controls {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 15px;
+      z-index: 3;
+    }
+
+    .controls label {
+      color: #999999;
+      font-size: 22px;
+      padding: 5px;
+      cursor: pointer;
+    }
+
+    .controls label:hover {
+      color: white;
+    }
+
+    #slide1:checked ~ .controls label[for="slide1"],
+    #slide2:checked ~ .controls label[for="slide2"] {
+      color: #d7b56d;
+    }
+
+    #slide1:focus-visible ~ .controls label[for="slide1"],
+    #slide2:focus-visible ~ .controls label[for="slide2"],
+    #nav-toggle:focus-visible + .menu {
+      outline: 2px solid #d7b56d;
+    }
+
+    /* Buttons */
+
+    .button {
+      display: inline-block;
+      background-color: #d7b56d;
+      color: #101010;
+      border: 1px solid #d7b56d;
+      padding: 14px 28px;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      background-color: transparent;
+      color: #d7b56d;
+    }
+
+    /* About TALA Section */
+
+    .welcome {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      text-align: center;
+      padding: 55px 0;
+    }
+
+    .welcome h2 {
+      color: #d7b56d;
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .welcome > p {
+      max-width: 750px;
+      margin: 0 auto 35px;
+      color: #c8c2b8;
+      font-size: 16px;
+    }
+
+    /* Information Box Module */
+
+    .info-boxes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 25px;
+    }
+
+    .info-box {
+      background-color: #1b1b1b;
+      border: 1px solid #55472e;
+      padding: 30px 20px;
+      transition: 0.3s;
+    }
+
+    .info-box:hover {
+      border-color: #d7b56d;
+      background-color: #222222;
+    }
+
+    .icon {
+      font-size: 38px;
+      color: #d7b56d;
+      margin-bottom: 12px;
+    }
+
+    .info-box h3 {
+      color: #d7b56d;
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .info-box p {
+      color: #c8c2b8;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .info-box a {
+      font-size: 14px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #d7b56d;
+    }
+
+    .info-box a:hover {
+      color: white;
+    }
+
+    /* Footer Module */
+
+    footer {
+      background-color: #080808;
+      border-top: 1px solid #55472e;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    footer h3 {
+      color: #d7b56d;
+      font-size: 23px;
+      letter-spacing: 4px;
+      margin-bottom: 15px;
+    }
+
+    footer p {
+      font-size: 13px;
+      color: #c8c2b8;
+      margin-bottom: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .credits {
+      font-size: 11px;
+      color: #999999;
+    }
+
+    /* Responsive Design */
+
+    @media screen and (max-width: 760px) {
+
+      .navbar {
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .logo {
+        font-size: 28px;
+      }
+
+      .menu {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 10px;
+      }
+
+      #nav-toggle:checked ~ nav {
+        display: flex;
+      }
+
+      nav a {
+        border-bottom: 1px solid #55472e;
+        padding: 10px 0;
+      }
+
+      .slide {
+        height: 420px;
+      }
+
+      .slide-text {
+        left: 50%;
+        width: 90%;
+      }
+
+      .slide-text h1,
+      .slide-text h2 {
+        font-size: 36px;
+      }
+
+      .slide-text p {
+        font-size: 16px;
+        letter-spacing: 1px;
+      }
+
+      .button {
+        padding: 12px 20px;
+        font-size: 12px;
+      }
+
+      .info-boxes {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .welcome {
+        padding: 35px 0;
+      }
+
+      .welcome h2 {
+        font-size: 28px;
+      }
+
+      .info-box {
+        padding: 25px 20px;
+      }
+
+      footer {
+        padding: 25px 15px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- Header and Navigation -->
+
+  <header>
+
+    <div class="navbar">
+
+      <a class="logo" href="index.html">
+        TALA
+        <span>CAVIAR</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle">
+
+      <label for="nav-toggle" class="menu">
+        ☰ Menu
+      </label>
+
+      <nav aria-label="Main navigation">
+
+        <a href="index.html" aria-current="page">
+          Home
+        </a>
+
+        <a href="products.html">
+          Products &amp; Services
+        </a>
+
+        <a href="contact.html">
+          Contact
+        </a>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+  <main>
+
+    <!-- Slideshow Module -->
+
+    <section class="slideshow">
+
+      <input type="radio" name="slides"
+             id="slide1" checked>
+
+      <input type="radio" name="slides"
+             id="slide2">
+
+      <div class="slides">
+
+        <!-- First Slide -->
+
+        <div class="slide first">
+
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/2/2c/Caviar_spoon_black.jpg"
+            alt="Premium black sturgeon caviar">
+
+          <div class="slide-text">
+
+            <h1>Welcome to TALA Caviar</h1>
+
+            <p>Exceptional Taste. Timeless Elegance.</p>
+
+            <a class="button" href="products.html">
+              Explore Our Collection
+            </a>
+
+          </div>
+
+        </div>
+
+        <!-- Second Slide -->
+
+        <div class="slide second">
+
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Caviar_and_spoon.jpg"
+            alt="Premium caviar served with a spoon">
+
+          <div class="slide-text">
+
+            <h2>Discover Our Collection</h2>
+
+            <p>Premium caviar for life's finest moments.</p>
+
+            <a class="button" href="products.html">
+              View Products
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Slideshow Controls -->
+
+      <div class="controls">
+
+        <label for="slide1"
+               aria-label="First slide">●</label>
+
+        <label for="slide2"
+               aria-label="Second slide">●</label>
+
+      </div>
+
+    </section>
+
+    <!-- Business Introduction -->
+
+    <section class="welcome">
+
+      <h2>About TALA</h2>
+
+      <p>
+        TALA Caviar is a developing luxury caviar brand
+        focused on premium sturgeon caviar for restaurants,
+        private dining and special occasions. Our goal is
+        to bring exceptional taste, quality and elegant
+        presentation to every dining experience.
+      </p>
+
+      <!-- Information Box Module -->
+
+      <div class="info-boxes">
+
+        <article class="info-box">
+
+          <div class="icon">◇</div>
+
+          <h3>Premium Caviar</h3>
+
+          <p>
+            Discover our selection of sturgeon caviar
+            with unique flavors, delicate textures
+            and exceptional taste.
+          </p>
+
+          <a href="products.html#varieties">
+            View Collection
+          </a>
+
+        </article>
+
+        <article class="info-box">
+
+          <div class="icon">♔</div>
+
+          <h3>Wholesale</h3>
+
+          <p>
+            Explore caviar supply opportunities for
+            restaurants, hotels, private clubs
+            and hospitality businesses.
+          </p>
+
+          <a href="products.html#services">
+            Learn More
+          </a>
+
+        </article>
+
+        <article class="info-box">
+
+          <div class="icon">✧</div>
+
+          <h3>Private Events</h3>
+
+          <p>
+            Elevate your celebrations, private dinners
+            and special occasions with a refined
+            caviar experience.
+          </p>
+
+          <a href="contact.html">
+            Contact Us
+          </a>
+
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer Module -->
+
+  <footer>
+
+    <h3>TALA CAVIAR</h3>
+
+    <p>100 TALA Plaza, Suite 200</p>
+
+    <p>New York, NY 10001</p>
+
+    <p>
+      <a href="tel:+12019815263">
+        (201) 981-5263
+      </a>
+      |
+      info@talacaviar.example
+    </p>
+
+    <p>© 2026 TALA Caviar. All rights reserved.</p>
+
+    <p class="credits">
+      Student business concept. Email and address are fictional.
+    </p>
+
+    <p class="credits">
+
+      Photography:
+
+      <a href="https://commons.wikimedia.org/wiki/File:Caviar_spoon_black.jpg"
+         target="_blank" rel="noopener">
+        THOR / Saibo
+      </a>
+
+      and
+
+      <a href="https://commons.wikimedia.org/wiki/File:Caviar_and_spoon.jpg"
+         target="_blank" rel="noopener">
+        THOR
+      </a>
+
+      |
+
+      <a href="https://creativecommons.org/licenses/by/2.0/"
+         target="_blank" rel="noopener">
+        CC BY 2.0
+      </a>.
+
+      Images cropped and darkened for display.
+
+    </p>
+
+  </footer>
+
+</body>
+
+</html>
