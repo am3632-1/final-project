@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>TALA Caviar | Contact</title>
+
+  <style>
+
+    /* General Styling */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #d7b56d;
+      --ink: #101010;
+      --panel: #1b1b1b;
+      --cream: #f5f0e6;
+      --muted: #c8c2b8;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--ink);
+      color: var(--cream);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+
+    .wrap {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    /* Header and Navigation */
+
+    header {
+      background-color: #101010;
+      border-bottom: 1px solid #55472e;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 22px 0;
+    }
+
+    .logo {
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: 36px;
+      letter-spacing: 7px;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .logo span {
+      display: block;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 5px;
+      margin-top: 8px;
+    }
+
+    .navigation {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .navigation a {
+      color: white;
+      font-size: 14px;
+      padding: 8px 0;
+      transition: 0.3s;
+    }
+
+    .navigation a:hover,
+    .navigation a[aria-current="page"] {
+      color: var(--gold);
+    }
+
+    /* Responsive Navigation */
+
+    .menu-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .menu-label {
+      display: none;
+      cursor: pointer;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 8px 15px;
+    }
+
+    #menu-toggle:focus-visible + .menu-label {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* Dropdown Menu */
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #1b1b1b;
+      border: 1px solid #55472e;
+      min-width: 190px;
+      padding: 8px 14px;
+      z-index: 10;
+    }
+
+    .dropdown-content a {
+      display: block;
+    }
+
+    .dropdown:hover .dropdown-content,
+    .dropdown:focus-within .dropdown-content {
+      display: block;
+    }
+
+    /* Headings and Text */
+
+    h1, h2, h3 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      color: var(--gold);
+      line-height: 1.2;
+      margin: 0 0 16px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 60px);
+    }
+
+    h2 {
+      font-size: 32px;
+    }
+
+    h3 {
+      font-size: 21px;
+    }
+
+    p {
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* Page Heading */
+
+    .page-title {
+      text-align: center;
+      background-color: #18150f;
+      border-bottom: 1px solid #55472e;
+      padding: 55px 0;
+    }
+
+    .page-title p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Contact Information */
+
+    .section {
+      padding: 55px 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .card {
+      background-color: var(--panel);
+      border: 1px solid #55472e;
+      padding: 35px;
+      min-width: 0;
+    }
+
+    .card h2 {
+      margin-bottom: 25px;
+    }
+
+    .contact-info h3 {
+      margin-top: 28px;
+      margin-bottom: 8px;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-info p {
+      overflow-wrap: anywhere;
+    }
+
+    .note {
+      font-size: 12px;
+      color: #999999;
+    }
+
+    /* Contact Form */
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-form label {
+      color: var(--gold);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      padding: 13px;
+      margin-bottom: 20px;
+      background-color: #101010;
+      color: white;
+      border: 1px solid #555046;
+      border-radius: 3px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color-scheme: dark;
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: #999999;
+    }
+
+    .contact-form input:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 5px var(--gold);
+    }
+
+    .contact-form textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    /* Submit Button */
+
+    .submit-button {
+      background-color: var(--gold);
+      color: #101010;
+      border: 1px solid var(--gold);
+      padding: 15px;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .submit-button:hover {
+      background-color: transparent;
+      color: var(--gold);
+    }
+
+    .submit-button:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 4px;
+    }
+
+    .form-note {
+      font-size: 12px;
+      color: #999999;
+      margin-top: 15px;
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+
+    footer {
+      background-color: #080808;
+      border-top: 1px solid #55472e;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    footer h3 {
+      font-size: 23px;
+      letter-spacing: 4px;
+      margin-bottom: 15px;
+    }
+
+    footer p {
+      font-size: 13px;
+      margin: 6px 0;
+      overflow-wrap: anywhere;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive Design */
+
+    @media screen and (max-width: 760px) {
+
+      .navbar {
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .logo {
+        font-size: 28px;
+      }
+
+      .menu-label {
+        display: block;
+      }
+
+      .navigation {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 10px;
+      }
+
+      #menu-toggle:checked ~ .navigation {
+        display: flex;
+      }
+
+      .navigation a {
+        display: block;
+        border-bottom: 1px solid #55472e;
+      }
+
+      .dropdown-content {
+        position: static;
+        display: block;
+        border: none;
+        background-color: transparent;
+        padding: 0 10px;
+        margin-left: 12px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .card {
+        padding: 23px;
+      }
+
+      .section {
+        padding: 35px 0;
+      }
+
+      .page-title {
+        padding: 38px 0;
+      }
+
+      .contact-form input,
+      .contact-form select,
+      .contact-form textarea {
+        font-size: 16px;
+      }
+
+      .submit-button {
+        width: 100%;
+      }
+
+      footer {
+        padding: 25px 15px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- Header and Navigation -->
+
+  <header class="header">
+
+    <div class="wrap navbar">
+
+      <a class="logo" href="index.html">
+        TALA
+        <span>CAVIAR</span>
+      </a>
+
+      <input class="menu-toggle"
+             id="menu-toggle" type="checkbox">
+
+      <label class="menu-label" for="menu-toggle">
+        ☰ Menu
+      </label>
+
+      <nav class="navigation" aria-label="Main navigation">
+
+        <a href="index.html">Home</a>
+
+        <div class="dropdown">
+
+          <a href="products.html">
+            Products &amp; Services ▾
+          </a>
+
+          <div class="dropdown-content">
+
+            <a href="products.html#varieties">
+              Caviar Varieties
+            </a>
+
+            <a href="products.html#services">
+              Wholesale &amp; Events
+            </a>
+
+          </div>
+
+        </div>
+
+        <a href="contact.html" aria-current="page">
+          Contact
+        </a>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+  <main>
+
+    <!-- Page Heading -->
+
+    <section class="page-title">
+
+      <div class="wrap">
+
+        <p class="eyebrow">Connect with TALA</p>
+
+        <h1>Contact Us</h1>
+
+        <p>Exceptional service begins with a conversation.</p>
+
+      </div>
+
+    </section>
+
+    <!-- Contact Information -->
+
+    <section class="section">
+
+      <div class="wrap contact-grid">
+
+        <article class="card contact-info">
+
+          <h2>Get in Touch</h2>
+
+          <p>
+            Whether you are interested in our premium
+            caviar, wholesale opportunities, or private
+            events, we would love to hear from you.
+          </p>
+
+          <h3>Phone</h3>
+
+          <p>
+            <a href="tel:+12019815263">
+              (201) 981-5263
+            </a>
+          </p>
+
+          <h3>Email</h3>
+
+          <p>info@talacaviar.example</p>
+
+          <h3>Address</h3>
+
+          <p>
+            100 TALA Plaza, Suite 200<br>
+            New York, NY 10001
+          </p>
+
+          <h3>Wholesale Inquiries</h3>
+
+          <p>
+            We welcome inquiries from restaurants,
+            hotels, private clubs, caterers and
+            event planners.
+          </p>
+
+          <p class="note">
+            Student business concept.
+            Email and address are fictional.
+          </p>
+
+        </article>
+
+        <!-- Contact Form -->
+
+        <article class="card">
+
+          <h2>Send an Inquiry</h2>
+
+          <form class="contact-form"
+            onsubmit="event.preventDefault(); alert('Thank you for completing this demonstration form. No message was sent.');">
+
+            <label for="name">Full Name *</label>
+
+            <input type="text"
+                   id="name"
+                   name="name"
+                   placeholder="Enter your full name"
+                   required>
+
+            <label for="email">Email Address *</label>
+
+            <input type="email"
+                   id="email"
+                   name="email"
+                   placeholder="Enter your email"
+                   required>
+
+            <label for="phone">Phone Number</label>
+
+            <input type="tel"
+                   id="phone"
+                   name="phone"
+                   placeholder="Enter your phone number">
+
+            <label for="company">Company Name</label>
+
+            <input type="text"
+                   id="company"
+                   name="company"
+                   placeholder="Enter your company name">
+
+            <label for="inquiry">Inquiry Type *</label>
+
+            <select id="inquiry" name="inquiry" required>
+
+              <option value="">Select an option</option>
+
+              <option value="general">
+                General Inquiry
+              </option>
+
+              <option value="retail">
+                Retail Purchase
+              </option>
+
+              <option value="wholesale">
+                Wholesale Inquiry
+              </option>
+
+              <option value="restaurant">
+                Restaurant Partnership
+              </option>
+
+              <option value="events">
+                Private Events
+              </option>
+
+              <option value="other">
+                Other
+              </option>
+
+            </select>
+
+            <label for="message">Message *</label>
+
+            <textarea id="message"
+                      name="message"
+                      rows="6"
+                      placeholder="How can we help you?"
+                      required></textarea>
+
+            <button type="submit" class="submit-button">
+              Submit Inquiry
+            </button>
+
+            <p class="form-note">
+              * Required fields. Demonstration form only.
+            </p>
+
+          </form>
+
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+
+  <footer>
+
+    <h3>TALA CAVIAR</h3>
+
+    <p>100 TALA Plaza, Suite 200</p>
+
+    <p>New York, NY 10001</p>
+
+    <p>
+      <a href="tel:+12019815263">
+        (201) 981-5263
+      </a>
+      | info@talacaviar.com
+    </p>
+
+    <p>© 2026 TALA Caviar. All rights reserved.</p>
+
+    <p class="note">
+  
+    </p>
+
+  </footer>
+
+</body>
+
+</html>
